@@ -156,6 +156,143 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'spur',
+    title: 'Spur',
+    tagline: 'AI Brainstorming Studio',
+    description:
+      'A local-first Web and native Windows Desktop (Tauri 2.0 + Rust) AI brainstorming workspace that pairs structured cognitive lenses (SCAMPER, Six Thinking Hats, Idea Shower) with Kanban Idea Boards and interactive @xyflow/react Mind Maps — powered by verified $0 OpenRouter free models.',
+    problemSummary:
+      'Linear AI chat threads bury strong concepts under scrollback instead of turning brainstorms into structured, actionable artifacts.',
+    contributionSummary:
+      'Built the React 19 + Vite SPA, the shared Rust Axum engine powering Tauri 2.0 desktop and web-server targets, and encrypted key storage.',
+    category: 'AI Workspace & Desktop App',
+    projectType: 'Personal Product',
+    status: 'Live & Deployed',
+    role: 'Full-Stack & Desktop Systems Developer',
+    tech: ['React 19', 'TypeScript', 'Rust', 'Tauri 2.0', 'Axum', 'SQLite'],
+    repo: 'https://github.com/rkravikr/idea-forge-chatbot',
+    live: 'https://idea-forge-chatbot.vercel.app/',
+    image: '/images/spur.png',
+    narrative:
+      'Demonstrates full-stack systems thinking across a shared Rust backend, native Tauri 2.0 desktop packaging, and structured AI ideation workflows.',
+    features: [
+      'SCAMPER & Six Hats lenses',
+      'Kanban Idea Board',
+      'Interactive Mind Map',
+      'Tauri 2.0 + Rust engine',
+      'Strict $0 OpenRouter guardrail',
+      'AES-256-GCM key sync',
+    ],
+    color: '#B5A6FF',
+    year: 'December 2026',
+    hasFullCaseStudy: true,
+    caseStudy: {
+      problem: {
+        summary:
+          'Standard AI chat interfaces trap ideas inside long, linear scrollback threads, forcing users to manually copy-paste concepts, re-prompt from scratch, and risk accidental paid API usage.',
+        audience: 'Developers, builders, and thinkers who want structured ideation and spatial synthesis without subscription lock-in.',
+        painPoints: [
+          'Good ideas get lost in linear chat history without status progression or parent-child lineage.',
+          'Blank-prompt chat offers no structured cognitive frameworks for challenging or expanding concepts.',
+          'Managing API keys securely across Web, Mobile, and Desktop without unexpected billing.',
+        ],
+      },
+      solution: {
+        summary:
+          'I built Spur as a unified Web & native Windows Desktop (Tauri 2.0 + Rust) studio that extracts concepts from structured chat lenses directly onto a Kanban Idea Board and an interactive spatial Mind Map.',
+        designDecisions: [
+          'Powered both the Tauri 2.0 desktop app and standalone `spur-web-server` binary from one shared Rust Axum engine (`core-rust/`).',
+          'Enforced a strict `$0` OpenRouter free-tier model allowlist so inference never triggers accidental charges.',
+          'Used Windows Credential Manager on Desktop and `AES-256-GCM` encrypted cross-device key sync on Web & Mobile.',
+        ],
+      },
+      featureGroups: [
+        {
+          category: 'Structured Ideation',
+          items: [
+            'SCAMPER, Six Thinking Hats, Idea Shower, and 7 guided templates + custom builder',
+            'One-click & automatic idea extraction from chat into Kanban stages (Raw → Refined → Actionable)',
+            'Expand, Challenge, Combine, and Reframe actions with parent-to-child lineage',
+          ],
+        },
+        {
+          category: 'Visual Synthesis & Export',
+          items: [
+            'Interactive @xyflow/react Mind Map with Tree / Radial layouts and AI Organize',
+            'Clean Markdown, JSON, and PDF exports',
+            'Strict $0 OpenRouter free-model guardrail',
+          ],
+        },
+        {
+          category: 'Cross-Platform & Security',
+          items: [
+            'Live React 19 + Vite Web App on Vercel + standalone Rust web-server binary',
+            'Native Windows Tauri 2.0 desktop app (.exe / .msi / .zip) with SQLite in AppData and signed auto-updates',
+            'OS Keychain storage on Desktop & AES-256-GCM encrypted key sync across Web/Mobile',
+          ],
+        },
+      ],
+      architecture: {
+        overview:
+          'A unified React 19 + Vite 8 frontend paired with a shared Rust Axum core (`core-rust/`) that compiles into both a native Tauri 2.0 desktop app (`src-tauri/`) and a standalone web server (`web-server/`) backed by SQLite.',
+        layers: [
+          {
+            layer: 'Frontend Studio',
+            stack: 'React 19, TypeScript, Vite 8, @xyflow/react',
+            responsibility: 'Chat Studio, cognitive lens modes, Kanban Idea Board, and spatial Mind Map canvas.',
+          },
+          {
+            layer: 'Shared Rust Core',
+            stack: 'Rust, Axum (`core-rust/`)',
+            responsibility: 'SSE streaming, strict $0 OpenRouter allowlist enforcement, AES-256-GCM key crypto, and REST APIs.',
+          },
+          {
+            layer: 'Desktop & Web Targets',
+            stack: 'Tauri 2.0 (`src-tauri/`) & `spur-web-server`',
+            responsibility: 'WebView2 desktop app with Windows Credential Manager & loopback auth, plus Docker/cloud web server.',
+          },
+          {
+            layer: 'Persistence & Deployment',
+            stack: 'SQLite, Vercel (Frontend), GitHub Releases',
+            responsibility: 'Local-first SQLite storage, live web deployment on Vercel, and signed Windows desktop installers.',
+          },
+        ],
+        flow: [
+          'React 19 + Vite Studio (Web or Tauri WebView2)',
+          'Shared Rust Axum Engine (JWT + Loopback Auth)',
+          'SQLite Storage & Encrypted Key Manager',
+          'OpenRouter API (Strict $0 Free-Model Guardrail)',
+        ],
+      },
+      contributions: [
+        'Architected and built the React 19 + TypeScript frontend including the Chat Studio, Kanban Idea Board, and @xyflow/react Mind Map.',
+        'Built the shared Rust Axum backend (`core-rust/`) powering both the Tauri 2.0 Windows desktop app and standalone web server.',
+        'Implemented the strict $0 OpenRouter free-tier model guardrail, Windows Credential Manager integration, and AES-256-GCM key encryption.',
+        'Set up CI workflows, signed Windows desktop releases (.exe / .msi / .zip), Docker packaging, and the live Vercel deployment.',
+      ],
+      challenges: [
+        {
+          title: 'Sharing One Backend Engine Across Desktop & Web',
+          problem:
+            'Maintaining separate backends for a local-first Windows desktop app and a hosted web deployment duplicates business logic and security rules.',
+          approach:
+            'Extracted the core Axum API, SQLite persistence, and OpenRouter client into `core-rust/`, consumed by both `src-tauri/` (with per-launch loopback tokens) and `web-server/`.',
+          outcome:
+            'Both the native Tauri 2.0 desktop app and the web deployment share identical API behavior, auth guarantees, and data schemas.',
+        },
+        {
+          title: 'Preventing Accidental Paid Inference & Key Exposure',
+          problem:
+            'Users bringing OpenRouter API keys risk hitting paid models or exposing keys in browser storage.',
+          approach:
+            'Implemented a backend pre-flight allowlist restricting requests to verified `$0` free models, paired with Windows Credential Manager on Desktop and AES-256-GCM encrypted key sync on Web.',
+          outcome:
+            'Zero-cost inference enforcement with secure cross-device key handling.',
+        },
+      ],
+    },
+  },
+  {
     id: 'campus-core',
     title: 'Campus Core',
     tagline: 'Student Productivity Platform',

@@ -75,7 +75,7 @@ export default function Projects() {
           {projects.map((project, index) => (
             <article
               key={project.id}
-              className={`${styles.projectCard} ${index === 0 ? styles.featured : ''}`}
+              className={`${styles.projectCard} ${index < 2 ? styles.featured : ''}`}
             >
               {/* Project Screenshot Preview */}
               <Link
@@ -88,12 +88,12 @@ export default function Projects() {
                   alt={`${project.title} — ${project.tagline}`}
                   fill
                   sizes={
-                    index === 0
+                    index < 2
                       ? '(max-width: 768px) 100vw, 800px'
                       : '(max-width: 768px) 100vw, 640px'
                   }
                   className={styles.projectImage}
-                  priority={index === 0}
+                  priority={index < 2}
                 />
                 <div
                   className={styles.visualOverlay}
