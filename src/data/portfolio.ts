@@ -889,6 +889,127 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    id: 'finflow',
+    title: 'FinFlow',
+    tagline: 'A Clearer View of Everyday Cash Flow',
+    description:
+      'A full-stack personal finance app for tracking transactions, setting category budgets, and reviewing monthly income, expenses, and balances.',
+    problemSummary:
+      'Keeping track of transactions, category budgets, and recurring commitments can make it harder to see monthly cash flow in one place.',
+    contributionSummary:
+      'Built FinFlow end-to-end as its sole developer, including the React client, Express API, and PostgreSQL data integration.',
+    category: 'Personal Finance',
+    projectType: 'Personal Product',
+    status: 'Live & Deployed',
+    role: 'Sole Developer',
+    tech: [
+      'React',
+      'Vite',
+      'TypeScript',
+      'Tailwind CSS',
+      'Express',
+      'Drizzle ORM',
+      'PostgreSQL',
+      'Neon',
+      'Tesseract.js',
+      'Recharts',
+      'PapaParse',
+    ],
+    repo: 'https://github.com/rkravikr/FinFlow',
+    live: 'https://fin-flow-black.vercel.app',
+    image: '/images/finflow.png',
+    narrative:
+      'FinFlow brings transaction tracking, monthly cash-flow summaries, and category budgets into one web app, with dedicated areas for subscriptions and savings goals. It also includes CSV import/export, keyword-rule categorization, and receipt amount extraction using Tesseract.js OCR.',
+    features: [
+      'Track and filter income and expenses, with CSV import and export',
+      'Review monthly income, expenses, balance, and category budget progress',
+      'Manage recurring subscriptions and savings goals',
+      'Apply user-defined keyword rules to categorize transactions',
+      'Extract a likely amount from receipt images with Tesseract.js OCR',
+    ],
+    color: '#2563eb',
+    year: '2026',
+    hasFullCaseStudy: true,
+    caseStudy: {
+      problem: {
+        summary:
+          'FinFlow groups transaction records, category budgets, and recurring financial items in one place for a monthly overview.',
+        audience:
+          'People who want to track personal income, expenses, budgets, subscriptions, and savings goals.',
+        painPoints: [
+          'Transactions and budgets need a shared view to understand monthly cash flow.',
+          'Recurring charges and savings targets need ongoing tracking alongside everyday spending.',
+        ],
+      },
+      solution: {
+        summary:
+          'A route-based finance dashboard combines transaction management with monthly summaries and separate budget, subscription, and goal views.',
+        designDecisions: [
+          'The dashboard summarizes income, expenses, balance, recent transactions, and category budget progress for a selected month.',
+          'Transaction management includes type, category, and date filters, plus CSV import/export.',
+          'Receipt amount extraction uses Tesseract.js OCR to suggest a likely amount from an image.',
+        ],
+      },
+      featureGroups: [
+        {
+          category: 'Cash-flow tracking',
+          items: [
+            'Create, update, filter, and delete income and expense transactions',
+            'View monthly income, expense, and balance summaries',
+          ],
+        },
+        {
+          category: 'Planning',
+          items: [
+            'Set category budgets and review spending against them',
+            'Manage recurring subscriptions and savings goals',
+          ],
+        },
+        {
+          category: 'Transaction tools',
+          items: [
+            'Import and export transactions as CSV',
+            'Apply keyword-based categorization rules',
+            'Use Tesseract.js OCR to suggest an amount from a receipt image',
+          ],
+        },
+      ],
+      architecture: {
+        overview:
+          'A React and Vite client calls authenticated Express API routes. The server uses Drizzle ORM with a PostgreSQL schema for users and finance records.',
+        layers: [
+          {
+            layer: 'Client application',
+            stack: 'React, Vite, TypeScript, Tailwind CSS',
+            responsibility:
+              'Renders authentication, dashboard, transaction, budget, subscription, goal, and analytics views.',
+          },
+          {
+            layer: 'Finance API',
+            stack: 'Node.js, Express, JWT authentication',
+            responsibility:
+              'Serves authenticated transaction, budget, and summary operations.',
+          },
+          {
+            layer: 'Persistence',
+            stack: 'Drizzle ORM, PostgreSQL, Neon',
+            responsibility:
+              'Defines and accesses user, transaction, budget, goal, subscription, and category-rule records.',
+          },
+        ],
+        flow: [
+          'User interacts with a route in the React client',
+          'Client sends authenticated requests to the Express API',
+          'API reads or updates finance records through Drizzle and PostgreSQL',
+        ],
+      },
+      contributions: [
+        'Built the application end-to-end as the sole developer, as confirmed by the user.',
+      ],
+      challenges: [],
+    },
+  },
 ];
 
 export const navigation = [
