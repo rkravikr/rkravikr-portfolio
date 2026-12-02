@@ -928,7 +928,7 @@ export const projects: Project[] = [
       'Apply user-defined keyword rules to categorize transactions',
       'Extract a likely amount from receipt images with Tesseract.js OCR',
     ],
-    color: '#0f766e',
+    color: '#2563eb',
     year: '2026',
     hasFullCaseStudy: true,
     caseStudy: {
@@ -948,7 +948,7 @@ export const projects: Project[] = [
         designDecisions: [
           'The dashboard summarizes income, expenses, balance, recent transactions, and category budget progress for a selected month.',
           'Transaction management includes type, category, and date filters, plus CSV import/export.',
-          'Receipt amount extraction uses Tesseract.js OCR; the repository describes this as OCR rather than generative AI.',
+          'Receipt amount extraction uses Tesseract.js OCR to suggest a likely amount from an image.',
         ],
       },
       featureGroups: [
